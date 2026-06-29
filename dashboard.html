@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Risk Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        h1 { color: #2c3e50; }
+        .cards { display: flex; gap: 20px; margin-bottom: 30px; }
+        .card { background: white; border-radius: 10px; padding: 20px 30px; flex: 1; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .card h2 { margin: 0; font-size: 14px; color: #888; }
+        .card p { margin: 8px 0 0; font-size: 28px; font-weight: bold; color: #2c3e50; }
+        .critical { border-top: 4px solid #ff4444; }
+        .high { border-top: 4px solid #ff9900; }
+        .medium { border-top: 4px solid #f0c040; }
+        .revenue { border-top: 4px solid #27ae60; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        th { background: #2c3e50; color: white; padding: 12px 15px; text-align: left; font-size: 13px; }
+        td { padding: 11px 15px; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+        tr:hover { background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>🚨 Customer Churn Risk Dashboard</h1>
+    <div class="cards">
+        <div class="card critical">
+            <h2>CRITICAL (150+ days)</h2>
+            <p>14 customers</p>
+        </div>
+        <div class="card high">
+            <h2>HIGH (120–149 days)</h2>
+            <p>18 customers</p>
+        </div>
+        <div class="card medium">
+            <h2>MEDIUM (90–119 days)</h2>
+            <p>13 customers</p>
+        </div>
+        <div class="card revenue">
+            <h2>Total Revenue at Risk</h2>
+            <p>$72,140</p>
+        </div>
+    </div>
+    <table>
+        <tr>
+            <th>Customer</th>
+            <th>Total Orders</th>
+            <th>Total Spent</th>
+            <th>Last Order</th>
+            <th>Days Silent</th>
+            <th>Avg Order Value</th>
+            <th>Risk Level</th>
+        </tr>
+        
+        <tr>
+            <td>Customer_56</td>
+            <td>9</td>
+            <td>$1,544.77</td>
+            <td>2023-06-03 00:00:00</td>
+            <td>181</td>
+            <td>$171.64</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_30</td>
+            <td>6</td>
+            <td>$939.59</td>
+            <td>2023-06-08 00:00:00</td>
+            <td>176</td>
+            <td>$156.60</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_25</td>
+            <td>8</td>
+            <td>$1,185.65</td>
+            <td>2023-06-11 00:00:00</td>
+            <td>173</td>
+            <td>$148.21</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_31</td>
+            <td>7</td>
+            <td>$1,227.84</td>
+            <td>2023-06-13 00:00:00</td>
+            <td>171</td>
+            <td>$175.41</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_19</td>
+            <td>10</td>
+            <td>$1,774.10</td>
+            <td>2023-06-16 00:00:00</td>
+            <td>168</td>
+            <td>$177.41</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_21</td>
+            <td>8</td>
+            <td>$1,814.22</td>
+            <td>2023-06-16 00:00:00</td>
+            <td>168</td>
+            <td>$226.78</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_37</td>
+            <td>10</td>
+            <td>$1,156.40</td>
+            <td>2023-06-16 00:00:00</td>
+            <td>168</td>
+            <td>$115.64</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_22</td>
+            <td>8</td>
+            <td>$1,101.17</td>
+            <td>2023-06-17 00:00:00</td>
+            <td>167</td>
+            <td>$137.65</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_3</td>
+            <td>8</td>
+            <td>$1,275.03</td>
+            <td>2023-06-20 00:00:00</td>
+            <td>164</td>
+            <td>$159.38</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_57</td>
+            <td>8</td>
+            <td>$1,642.51</td>
+            <td>2023-06-20 00:00:00</td>
+            <td>164</td>
+            <td>$205.31</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_29</td>
+            <td>8</td>
+            <td>$1,193.86</td>
+            <td>2023-06-22 00:00:00</td>
+            <td>162</td>
+            <td>$149.23</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_26</td>
+            <td>9</td>
+            <td>$1,645.54</td>
+            <td>2023-06-25 00:00:00</td>
+            <td>159</td>
+            <td>$182.84</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_53</td>
+            <td>9</td>
+            <td>$1,119.51</td>
+            <td>2023-06-26 00:00:00</td>
+            <td>158</td>
+            <td>$124.39</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_43</td>
+            <td>9</td>
+            <td>$1,245.06</td>
+            <td>2023-06-27 00:00:00</td>
+            <td>157</td>
+            <td>$138.34</td>
+            <td><span style="background:#ff4444;color:white;padding:3px 10px;border-radius:12px;font-size:12px">CRITICAL</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_14</td>
+            <td>8</td>
+            <td>$1,303.35</td>
+            <td>2023-07-07 00:00:00</td>
+            <td>147</td>
+            <td>$162.92</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_60</td>
+            <td>10</td>
+            <td>$1,349.45</td>
+            <td>2023-07-08 00:00:00</td>
+            <td>146</td>
+            <td>$134.94</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_12</td>
+            <td>12</td>
+            <td>$2,076.84</td>
+            <td>2023-07-09 00:00:00</td>
+            <td>145</td>
+            <td>$173.07</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_28</td>
+            <td>9</td>
+            <td>$1,501.73</td>
+            <td>2023-07-14 00:00:00</td>
+            <td>140</td>
+            <td>$166.86</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_62</td>
+            <td>7</td>
+            <td>$1,239.97</td>
+            <td>2023-07-15 00:00:00</td>
+            <td>139</td>
+            <td>$177.14</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_11</td>
+            <td>7</td>
+            <td>$1,013.15</td>
+            <td>2023-07-16 00:00:00</td>
+            <td>138</td>
+            <td>$144.74</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_34</td>
+            <td>10</td>
+            <td>$1,788.15</td>
+            <td>2023-07-18 00:00:00</td>
+            <td>136</td>
+            <td>$178.82</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_64</td>
+            <td>9</td>
+            <td>$1,126.60</td>
+            <td>2023-07-18 00:00:00</td>
+            <td>136</td>
+            <td>$125.18</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_54</td>
+            <td>10</td>
+            <td>$2,048.97</td>
+            <td>2023-07-18 00:00:00</td>
+            <td>136</td>
+            <td>$204.90</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_33</td>
+            <td>8</td>
+            <td>$672.58</td>
+            <td>2023-07-21 00:00:00</td>
+            <td>133</td>
+            <td>$84.07</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_49</td>
+            <td>12</td>
+            <td>$1,728.72</td>
+            <td>2023-07-22 00:00:00</td>
+            <td>132</td>
+            <td>$144.06</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_44</td>
+            <td>12</td>
+            <td>$1,722.44</td>
+            <td>2023-07-23 00:00:00</td>
+            <td>131</td>
+            <td>$143.54</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_58</td>
+            <td>11</td>
+            <td>$1,559.17</td>
+            <td>2023-07-23 00:00:00</td>
+            <td>131</td>
+            <td>$141.74</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_42</td>
+            <td>13</td>
+            <td>$2,328.27</td>
+            <td>2023-07-24 00:00:00</td>
+            <td>130</td>
+            <td>$179.10</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_47</td>
+            <td>10</td>
+            <td>$2,090.99</td>
+            <td>2023-07-24 00:00:00</td>
+            <td>130</td>
+            <td>$209.10</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_40</td>
+            <td>10</td>
+            <td>$1,548.45</td>
+            <td>2023-07-26 00:00:00</td>
+            <td>128</td>
+            <td>$154.84</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_63</td>
+            <td>10</td>
+            <td>$1,967.86</td>
+            <td>2023-07-27 00:00:00</td>
+            <td>127</td>
+            <td>$196.79</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_50</td>
+            <td>12</td>
+            <td>$2,343.83</td>
+            <td>2023-07-30 00:00:00</td>
+            <td>124</td>
+            <td>$195.32</td>
+            <td><span style="background:#ff9900;color:white;padding:3px 10px;border-radius:12px;font-size:12px">HIGH</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_8</td>
+            <td>13</td>
+            <td>$1,785.89</td>
+            <td>2023-08-04 00:00:00</td>
+            <td>119</td>
+            <td>$137.38</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_27</td>
+            <td>13</td>
+            <td>$2,082.26</td>
+            <td>2023-08-09 00:00:00</td>
+            <td>114</td>
+            <td>$160.17</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_23</td>
+            <td>9</td>
+            <td>$1,402.48</td>
+            <td>2023-08-09 00:00:00</td>
+            <td>114</td>
+            <td>$155.83</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_13</td>
+            <td>12</td>
+            <td>$2,022.86</td>
+            <td>2023-08-10 00:00:00</td>
+            <td>113</td>
+            <td>$168.57</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_20</td>
+            <td>11</td>
+            <td>$1,476.01</td>
+            <td>2023-08-12 00:00:00</td>
+            <td>111</td>
+            <td>$134.18</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_39</td>
+            <td>10</td>
+            <td>$1,834.47</td>
+            <td>2023-08-15 00:00:00</td>
+            <td>108</td>
+            <td>$183.45</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_32</td>
+            <td>11</td>
+            <td>$1,723.76</td>
+            <td>2023-08-16 00:00:00</td>
+            <td>107</td>
+            <td>$156.71</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_61</td>
+            <td>12</td>
+            <td>$1,750.72</td>
+            <td>2023-08-17 00:00:00</td>
+            <td>106</td>
+            <td>$145.89</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_7</td>
+            <td>8</td>
+            <td>$969.26</td>
+            <td>2023-08-19 00:00:00</td>
+            <td>104</td>
+            <td>$121.16</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_55</td>
+            <td>13</td>
+            <td>$1,971.10</td>
+            <td>2023-08-21 00:00:00</td>
+            <td>102</td>
+            <td>$151.62</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_35</td>
+            <td>12</td>
+            <td>$1,881.37</td>
+            <td>2023-08-22 00:00:00</td>
+            <td>101</td>
+            <td>$156.78</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_36</td>
+            <td>14</td>
+            <td>$2,577.72</td>
+            <td>2023-08-24 00:00:00</td>
+            <td>99</td>
+            <td>$184.12</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+        <tr>
+            <td>Customer_15</td>
+            <td>14</td>
+            <td>$2,386.52</td>
+            <td>2023-08-26 00:00:00</td>
+            <td>97</td>
+            <td>$170.47</td>
+            <td><span style="background:#f0c040;color:white;padding:3px 10px;border-radius:12px;font-size:12px">MEDIUM</span></td>
+        </tr>
+    
+    </table>
+</body>
+</html>
